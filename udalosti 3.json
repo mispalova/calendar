@@ -1,0 +1,38 @@
+{
+  "firma": "iFocus – kalendár zamestnancov",
+  "zamestnanci": [
+    {
+      "id": "michaela",
+      "meno": "Michaela Spálová",
+      "farba": "#2f6fed"
+    },
+    {
+      "id": "jana",
+      "meno": "Jana (príklad)",
+      "farba": "#12a594"
+    },
+    {
+      "id": "peter",
+      "meno": "Peter (príklad)",
+      "farba": "#8e4ec6"
+    },
+    {
+      "id": "novy-zoom",
+      "meno": "Nový Zoom",
+      "farba": "#8e4ec6"
+    }
+  ],
+  "sviatky": {
+    "pridat": [],
+    "zrusit": []
+  },
+  "zaznamy": [
+    {
+      "typ": "pn",
+      "od": "2026-12-11",
+      "do": "2026-12-11",
+      "zamestnanec": "novy-zoom",
+      "poznamka": "ide na kontrolu kiahní"
+    }
+  ]
+}
