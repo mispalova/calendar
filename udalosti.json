@@ -1,0 +1,19 @@
+{
+  "firma": "iFocus – kalendár zamestnancov",
+  "zamestnanci": [
+    { "id": "michaela", "meno": "Michaela Spálová", "farba": "#2f6fed" },
+    { "id": "jana", "meno": "Jana (príklad)", "farba": "#12a594" },
+    { "id": "peter", "meno": "Peter (príklad)", "farba": "#8e4ec6" }
+  ],
+  "sviatky": {
+    "pridat": [],
+    "zrusit": []
+  },
+  "zaznamy": [
+    { "typ": "homeoffice", "zamestnanec": "jana", "od": "2026-12-09", "do": "2026-12-09" },
+    { "typ": "akcia", "nazov": "Vianočný večierok", "od": "2026-12-18", "do": "2026-12-18", "poznamka": "od 17:00" },
+    { "typ": "dovolenka", "zamestnanec": "michaela", "od": "2026-12-22", "do": "2026-12-31" },
+    { "typ": "dovolenka", "zamestnanec": "peter", "od": "2026-12-28", "do": "2027-01-02" },
+    { "typ": "sluzobna", "zamestnanec": "peter", "od": "2026-12-14", "do": "2026-12-15", "poznamka": "natáčanie u klienta" }
+  ]
+}
