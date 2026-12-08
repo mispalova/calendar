@@ -3,91 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalendár zamestnancov</title>
+<title>iFocus – Kalendár dodávateľov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f7f9; --card:#fff; --ink:#1c2230; --muted:#6b7385; --line:#e3e6ec;
-    --accent:#2f6fed; --weekend:#f1f3f7; --today:#2f6fed; --holiday:#fdecec;
-    --radius:12px;
+    --bg:#111111; --card:#181818; --card2:#1f1f1f; --ink:#FFFFFF; --muted:#9a9a9a; --line:#2c2c2c;
+    --lime:#CCFA50; --blue:#2B5BFF; --weekend:#151515; --holiday:#1d1a10; --radius:4px;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;overflow-x:hidden}
+  h1,h2,h3,.brand,.dow div{font-family:"Inter Tight",Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em}
   button,select,input,textarea{font:inherit;color:inherit}
-  button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-  button.ghost{background:transparent}
-  button.danger{color:#c62828;border-color:#f3c7c7;background:#fff}
-  button:hover{filter:brightness(.97)}
-  select,input,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+  button{cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;color:var(--ink)}
+  button:hover{border-color:#555}
+  button.primary{background:var(--lime);border-color:var(--lime);color:#111;font-weight:700}
+  button.primary:hover{filter:brightness(1.05)}
+  button.danger{color:#ff8a7a;border-color:#4a2a26}
+  select,input,textarea{border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:#111;width:100%;color:var(--ink)}
+  input[type=date]{color-scheme:dark}
+  select option{background:#111}
   .hidden{display:none!important}
 
-  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-  .brand{font-weight:700;font-size:17px}
-  .nav{display:flex;align-items:center;gap:8px}
-  .nav h1{font-size:19px;margin:0 6px;min-width:150px;text-align:center;text-transform:capitalize}
-  .nav button{padding:6px 12px;font-size:18px;line-height:1}
-  .nav #dnes{font-size:14px}
-  .actions{display:flex;gap:8px;align-items:center}
-  .actions select{width:auto;min-width:150px}
+  header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow:hidden}
+  .brand{display:flex;align-items:baseline;gap:12px;font-weight:800;font-size:22px;position:relative;z-index:1}
+  .brand b{font-weight:800;text-transform:none;letter-spacing:-.01em}
+  .brand b i{font-style:normal;color:var(--lime)}
+  .brand span{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+  .ring{position:absolute;border-radius:50%;border-style:solid;border-color:var(--lime);pointer-events:none}
+  .ring.r1{width:150px;height:150px;border-width:38px;right:-70px;top:-85px}
+  .nav{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+  .nav h1{font-size:22px;font-weight:800;margin:0 8px;min-width:200px;text-align:center}
+  .nav button{padding:6px 14px;font-size:18px;line-height:1}
+  .nav #dnes{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .actions{display:flex;gap:8px;align-items:center;position:relative;z-index:1;margin-right:60px}
+  .actions select{width:auto;min-width:170px;border-radius:999px;padding:8px 14px}
 
-  .banner{margin:14px 20px 0;padding:12px 14px;border-radius:10px;background:#fff7e6;border:1px solid #f5d38a;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-  .banner.err{background:#fdecec;border-color:#f3b4b4}
+  .banner{margin:16px 24px 0;padding:12px 16px;border-radius:4px;background:#1a1f0c;border:1px solid #4d5e1c;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .banner.err{background:#2a1512;border-color:#5a2a24}
 
-  main{display:grid;grid-template-columns:1fr 290px;gap:20px;padding:20px}
+  main{display:grid;grid-template-columns:1fr 300px;gap:24px;padding:24px}
   .cal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr)}
-  .dow div{padding:8px 10px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .dow div{padding:10px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line)}
   .cell{min-height:112px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;cursor:pointer;position:relative;overflow:hidden}
   .cell:nth-child(7n){border-right:none}
-  .cell:hover{background:#fafbfd}
-  .cell.out{color:#b4b9c5;background:#fcfcfd}
+  .cell:hover{background:#222}
+  .cell.out{color:#555;background:#141414}
   .cell.wk{background:var(--weekend)}
   .cell.hol{background:var(--holiday)}
-  .num{font-size:13px;font-weight:600;display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:50%}
-  .cell.today .num{background:var(--today);color:#fff}
-  .holname{font-size:10.5px;color:#c62828;margin:2px 0 3px;line-height:1.2}
-  .chip{display:block;font-size:11.5px;padding:2px 6px;margin-top:3px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+  .num{font-size:13px;font-weight:600;display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:50%}
+  .cell.today .num{background:var(--lime);color:#111;font-weight:800}
+  .holname{font-size:10.5px;color:var(--lime);opacity:.85;margin:2px 0 3px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}
+  .chip{display:block;font-size:11.5px;font-weight:500;padding:2px 7px;margin-top:3px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .more{font-size:11px;color:var(--muted);margin-top:3px}
-  .legend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
   .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 
   .side{display:flex;flex-direction:column;gap:16px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-  .box h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
-  .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .box h2{font-size:13px;font-weight:800;margin:0 0 12px;letter-spacing:.06em;color:var(--ink)}
+  .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
   .list li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
   .list .dot{margin-top:5px}
   .list small{display:block;color:var(--muted);font-size:12.5px}
   .empty{color:var(--muted);font-size:13.5px}
 
-  dialog{border:none;border-radius:14px;padding:0;width:min(460px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-  dialog::backdrop{background:rgba(20,25,35,.45)}
+  dialog{border:1px solid var(--line);border-radius:6px;padding:0;width:min(460px,94vw);background:var(--card2);color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
   .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
-  .dlg-h h3{margin:0;font-size:17px}
+  .dlg-h h3{margin:0;font-size:17px;font-weight:800}
   .dlg-b{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
   .dlg-f{padding:12px 18px 16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-  label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  label{font-size:12px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:6px;text-transform:uppercase;letter-spacing:.05em}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .x{border:none;background:none;font-size:22px;padding:0 4px;line-height:1}
-  .item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+  .item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
   .item:last-child{border-bottom:none}
-  .item .del{padding:4px 8px;font-size:12px}
+  .item .del{padding:4px 10px;font-size:12px}
   .hint{font-size:12.5px;color:var(--muted)}
+  #fPocet{color:var(--lime);font-weight:600}
   .menu-btns{display:flex;flex-direction:column;gap:8px}
-  .menu-btns button{text-align:left}
+  .menu-btns button{text-align:left;border-radius:4px}
 
   @media (max-width:900px){
     main{grid-template-columns:1fr;padding:12px}
-    header.top{padding:10px 12px}
-    .nav h1{min-width:120px;font-size:17px}
-    .actions{width:100%}
+    header.top{padding:12px}
+    .nav h1{min-width:150px;font-size:18px}
+    .actions{width:100%;margin-right:0}
     .actions select{flex:1;min-width:0}
+    .ring.r1{width:110px;height:110px;border-width:28px;right:-55px;top:-60px}
   }
   @media (max-width:600px){
     .cell{min-height:64px;padding:4px}
-    .chip{display:inline-block;width:8px;height:8px;padding:0;border-radius:50%;margin:2px 2px 0 0;font-size:0}
-    .holname{font-size:0;height:3px;background:#e57373;border-radius:2px;margin:2px 0}
+    .chip{display:inline-block;width:8px;height:8px;padding:0;border-radius:50%;margin:2px 2px 0 0;font-size:0;border-width:0!important}
+    .holname{font-size:0;height:3px;background:var(--lime);border-radius:2px;margin:2px 0}
+    .chip.akcia{background:transparent!important;border:2px solid #CCFA50!important;width:9px;height:9px}
     .more{font-size:10px}
     .dow div{padding:6px 4px;font-size:10.5px;text-align:center}
     .banner{margin:10px 12px 0}
@@ -97,7 +110,8 @@
 <body>
 
 <header class="top">
-  <div class="brand" id="firma">Kalendár zamestnancov</div>
+  <div class="ring r1"></div>
+  <div class="brand"><b>iF<i>o</i>cus</b><span id="firma">Kalendár dodávateľov</span></div>
   <div class="nav">
     <button id="prev" aria-label="Predchádzajúci mesiac">‹</button>
     <h1 id="mesiac"></h1>
@@ -105,7 +119,7 @@
     <button id="dnes" class="ghost">Dnes</button>
   </div>
   <div class="actions">
-    <select id="filter" aria-label="Filter zamestnanca"></select>
+    <select id="filter" aria-label="Filter dodávateľa"></select>
     <button id="pridat" class="primary">+ Pridať</button>
     <button id="menuBtn" class="ghost" aria-label="Ďalšie možnosti">⋯</button>
   </div>
@@ -138,10 +152,10 @@
     <div class="dlg-h"><h3>Nový záznam</h3><button type="button" class="x" data-close>×</button></div>
     <div class="dlg-b">
       <label>Typ<select id="fTyp" required></select></label>
-      <label id="wrapZam">Zamestnanec
+      <label id="wrapZam">Dodávateľ
         <select id="fZam"></select>
       </label>
-      <label id="wrapNovy" class="hidden">Meno nového zamestnanca<input id="fNovy" placeholder="napr. Jana Nováková"></label>
+      <label id="wrapNovy" class="hidden">Meno nového dodávateľa<input id="fNovy" placeholder="napr. Jana Nováková"></label>
       <label id="wrapNazov" class="hidden">Názov akcie<input id="fNazov" placeholder="napr. Vianočný večierok"></label>
       <div class="row">
         <label>Od<input type="date" id="fOd" required></label>
@@ -162,23 +176,23 @@
   <div class="dlg-h"><h3>Možnosti</h3><button class="x" data-close>×</button></div>
   <div class="dlg-b">
     <div class="menu-btns">
-      <button id="mExport">⬇️ Stiahnuť udalosti.json (na nahratie do GitHubu)</button>
-      <button id="mIcs">📅 Exportovať do Google / Outlook kalendára (.ics)</button>
+      <button id="mExport">Stiahnuť udalosti.json (na nahratie do GitHubu)</button>
+      <button id="mIcs">Exportovať do Google / Outlook kalendára (.ics)</button>
       <button id="mZahodit" class="danger">Zahodiť neuložené zmeny v tomto prehliadači</button>
     </div>
-    <p class="hint">Zmeny, ktoré tu pridáš, sa uložia iba v tvojom prehliadači. Aby ich videli všetci kolegovia, stiahni <b>udalosti.json</b> a nahraj ho do repozitára na GitHube (nahradí starý súbor).</p>
+    <p class="hint">Zmeny, ktoré tu pridáš, sa uložia iba v tvojom prehliadači. Aby ich videli všetci, stiahni <b>udalosti.json</b> a nahraj ho do repozitára na GitHube (nahradí starý súbor).</p>
   </div>
 </dialog>
 
 <script>
 /* ===================== Nastavenia ===================== */
 const TYPY_DEFAULT = {
-  dovolenka:  { nazov: "Dovolenka",        farba: "#2f6fed" },
-  pn:         { nazov: "PN / OČR",         farba: "#e5484d" },
-  homeoffice: { nazov: "Home office",      farba: "#12a594" },
-  volno:      { nazov: "Náhradné voľno",   farba: "#e39b13" },
-  sluzobna:   { nazov: "Služobná cesta",   farba: "#8e4ec6" },
-  akcia:      { nazov: "Firemná akcia",    farba: "#1f2937" }
+  dovolenka:  { nazov: "Dovolenka",        farba: "#CCFA50", text: "#111111" },
+  homeoffice: { nazov: "Home office",      farba: "#2B5BFF", text: "#FFFFFF" },
+  pn:         { nazov: "PN / OČR",         farba: "#FFFFFF", text: "#111111" },
+  volno:      { nazov: "Náhradné voľno",   farba: "#6b6b6b", text: "#FFFFFF" },
+  sluzobna:   { nazov: "Služobná cesta",   farba: "#8fa6ff", text: "#111111" },
+  akcia:      { nazov: "Firemná akcia",    farba: "#111111", text: "#CCFA50", okraj: "#CCFA50" }
 };
 const PALETA = ["#2f6fed","#12a594","#e5484d","#8e4ec6","#e39b13","#0b7285","#d6409f","#5c7cfa","#2b8a3e","#c2255c"];
 const MESIACE = ["január","február","marec","apríl","máj","jún","júl","august","september","október","november","december"];
@@ -269,18 +283,20 @@ function popis(z){
   return `${zam ? zam.meno : z.zamestnanec} · ${(TYPY[z.typ]||{}).nazov || z.typ}`;
 }
 const farba = z => (TYPY[z.typ]||{}).farba || "#888";
+const chipStyl = z => { const t = TYPY[z.typ]||{}; return `background:${t.farba||"#888"};color:${t.text||"#111"};${t.okraj?`border:1px solid ${t.okraj};`:""}`; };
+const dotStyl = z => { const t = TYPY[z.typ]||{}; return t.okraj ? `background:transparent;border:2px solid ${t.okraj}` : `background:${t.farba||"#888"}`; };
 function vidiet(z){ return !filter || (filter === "_akcie" ? z.typ === "akcia" : z.zamestnanec === filter || z.typ === "akcia"); }
 function naDen(ds){ return zaznamy().filter(z => z.od <= ds && z.do >= ds && vidiet(z)).sort((a,b)=> (a.typ==="akcia")-(b.typ==="akcia") || popis(a).localeCompare(popis(b),"sk")); }
 
 function renderFilter(){
   const sel = $("#filter"); const v = filter;
-  sel.innerHTML = `<option value="">Všetci zamestnanci</option><option value="_akcie">Len firemné akcie</option>` +
+  sel.innerHTML = `<option value="">Všetci dodávatelia</option><option value="_akcie">Len firemné akcie</option>` +
     zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("");
   sel.value = v;
 }
 function renderLegenda(){
-  $("#legenda").innerHTML = Object.values(TYPY).map(t => `<span><i class="dot" style="background:${t.farba}"></i>${esc(t.nazov)}</span>`).join("") +
-    `<span><i class="dot" style="background:#e57373"></i>Štátny sviatok</span>`;
+  $("#legenda").innerHTML = Object.values(TYPY).map(t => `<span><i class="dot" style="${t.okraj?`background:transparent;border:2px solid ${t.okraj}`:`background:${t.farba}`}"></i>${esc(t.nazov)}</span>`).join("") +
+    `<span><i style="display:inline-block;width:14px;height:3px;border-radius:2px;background:#CCFA50"></i>Štátny sviatok</span>`;
 }
 function renderGrid(){
   const y = aktual.getFullYear(), m = aktual.getMonth();
@@ -298,7 +314,7 @@ function renderGrid(){
     const zz = naDen(ds);
     html += `<div class="${cls}" data-d="${ds}"><span class="num">${d.getDate()}</span>` +
       (sv?`<div class="holname">${esc(sv)}</div>`:"") +
-      zz.slice(0,max).map(z => `<span class="chip" style="background:${farba(z)}" title="${esc(popis(z))}">${esc(popis(z))}</span>`).join("") +
+      zz.slice(0,max).map(z => `<span class="chip ${z.typ==='akcia'?'akcia':''}" style="${chipStyl(z)}" title="${esc(popis(z))}">${esc(popis(z))}</span>`).join("") +
       (zz.length>max?`<div class="more">+${zz.length-max} ďalšie</div>`:"") + `</div>`;
   }
   $("#grid").innerHTML = html;
@@ -306,23 +322,23 @@ function renderGrid(){
 function renderSide(){
   const dnes = iso(new Date());
   const d = zaznamy().filter(z => z.typ!=="akcia" && z.od<=dnes && z.do>=dnes && vidiet(z));
-  $("#dnesList").innerHTML = d.length ? d.map(z => `<li><i class="dot" style="background:${farba(z)}"></i><div>${esc(popis(z))}<small>do ${fmt(z.do)}</small></div></li>`).join("")
-    : `<li class="empty">Všetci sú dnes v práci 🎉</li>`;
+  $("#dnesList").innerHTML = d.length ? d.map(z => `<li><i class="dot" style="${dotStyl(z)}"></i><div>${esc(popis(z))}<small>do ${fmt(z.do)}</small></div></li>`).join("")
+    : `<li class="empty">Všetci sú dnes k dispozícii</li>`;
   const hranica = iso(addDays(new Date(),30));
   const n = zaznamy().filter(z => z.do>=dnes && z.od<=hranica && !(z.od<=dnes && z.typ!=="akcia") && vidiet(z)).sort((a,b)=>a.od.localeCompare(b.od)).slice(0,12);
-  $("#nasledujuce").innerHTML = n.length ? n.map(z => `<li><i class="dot" style="background:${farba(z)}"></i><div>${esc(popis(z))}<small>${fmtRange(z.od,z.do)}${z.cas?" · "+esc(z.cas):""}</small></div></li>`).join("")
+  $("#nasledujuce").innerHTML = n.length ? n.map(z => `<li><i class="dot" style="${dotStyl(z)}"></i><div>${esc(popis(z))}<small>${fmtRange(z.od,z.do)}${z.cas?" · "+esc(z.cas):""}</small></div></li>`).join("")
     : `<li class="empty">Nič naplánované.</li>`;
 }
 function renderBanner(){
   const b = $("#banner"); const n = pocetZmien();
   if (window.__chybaNacitania){
     b.className = "banner err";
-    b.innerHTML = `<span>⚠️ Nepodarilo sa načítať <b>udalosti.json</b>. Otvor aplikáciu cez odkaz GitHub Pages (nie dvojklikom na súbor v počítači).</span>`;
+    b.innerHTML = `<span>Nepodarilo sa načítať <b>udalosti.json</b>. Otvor aplikáciu cez odkaz GitHub Pages (nie dvojklikom na súbor v počítači).</span>`;
     return;
   }
   if (!n){ b.className = "banner hidden"; return; }
   b.className = "banner";
-  b.innerHTML = `<span>📝 Máš <b>${n}</b> ${n===1?"neuloženú zmenu":n<5?"neuložené zmeny":"neuložených zmien"}. Vidíš ich zatiaľ len ty — stiahni udalosti.json a nahraj ho na GitHub.</span><button class="primary" id="bExport">Stiahnuť udalosti.json</button>`;
+  b.innerHTML = `<span>Máš <b>${n}</b> ${n===1?"neuloženú zmenu":n<5?"neuložené zmeny":"neuložených zmien"}. Vidíš ich zatiaľ len ty — stiahni udalosti.json a nahraj ho na GitHub.</span><button class="primary" id="bExport">Stiahnuť udalosti.json</button>`;
   $("#bExport").onclick = exportJson;
 }
 function render(){ renderFilter(); renderGrid(); renderSide(); renderBanner(); }
@@ -335,11 +351,11 @@ function otvorDen(ds){
   const sv = sviatok(ds);
   $("#denTitul").textContent = d.toLocaleDateString("sk-SK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const zz = naDen(ds);
-  $("#denObsah").innerHTML = (sv?`<div class="hint" style="color:#c62828">🇸🇰 ${esc(sv)} (deň pracovného pokoja)</div>`:"") +
+  $("#denObsah").innerHTML = (sv?`<div class="hint" style="color:#CCFA50">${esc(sv)} (deň pracovného pokoja)</div>`:"") +
     (zz.length ? zz.map(z => {
       const k = encodeURIComponent(kluc(z));
       const dni = z.typ!=="akcia" ? ` · ${pracovneDni(z.od,z.do)} prac. dní` : "";
-      return `<div class="item"><div style="display:flex;gap:10px"><i class="dot" style="background:${farba(z)};margin-top:5px"></i><div>${esc(popis(z))}<small class="hint" style="display:block">${fmtRange(z.od,z.do)}${z.cas?" · "+esc(z.cas):""}${dni}${z.poznamka?" · "+esc(z.poznamka):""}</small></div></div><button class="danger del" data-k="${k}">Zmazať</button></div>`;
+      return `<div class="item"><div style="display:flex;gap:10px"><i class="dot" style="${dotStyl(z)};margin-top:5px"></i><div>${esc(popis(z))}<small class="hint" style="display:block">${fmtRange(z.od,z.do)}${z.cas?" · "+esc(z.cas):""}${dni}${z.poznamka?" · "+esc(z.poznamka):""}</small></div></div><button class="danger del" data-k="${k}">Zmazať</button></div>`;
     }).join("") : `<div class="empty">Žiadne záznamy.</div>`);
   $("#dlgDen").showModal();
 }
@@ -356,7 +372,7 @@ $("#denObsah").addEventListener("click", e => {
 function otvorForm(ds){
   const dnes = ds || iso(new Date());
   $("#fTyp").innerHTML = Object.entries(TYPY).map(([k,t]) => `<option value="${k}">${esc(t.nazov)}</option>`).join("");
-  $("#fZam").innerHTML = zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("") + `<option value="_novy">+ Nový zamestnanec…</option>`;
+  $("#fZam").innerHTML = zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("") + `<option value="_novy">+ Nový dodávateľ…</option>`;
   if (filter && filter !== "_akcie") $("#fZam").value = filter;
   if (!zamestnanci().length) $("#fZam").value = "_novy";
   $("#fOd").value = dnes; $("#fDo").value = dnes;
@@ -383,7 +399,7 @@ $("#form").addEventListener("submit", e => {
   } else {
     let id = $("#fZam").value;
     if (id === "_novy"){
-      const meno = $("#fNovy").value.trim(); if (!meno){ alert("Zadaj meno zamestnanca."); return; }
+      const meno = $("#fNovy").value.trim(); if (!meno){ alert("Zadaj meno dodávateľa."); return; }
       id = slug(meno) || ("z"+Date.now());
       if (!zamById(id)) LOK.zamestnanci.push({ id, meno, farba: PALETA[zamestnanci().length % PALETA.length] });
     }
@@ -416,11 +432,11 @@ function exportIcs(){
   const now = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
   const tx = s => String(s).replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
   const ev = zaznamy().filter(vidiet).map((z,i) => [
-    "BEGIN:VEVENT", `UID:${i}-${st(z.od)}-${slug(popis(z))}@kalendar-zamestnancov`, `DTSTAMP:${now}`,
+    "BEGIN:VEVENT", `UID:${i}-${st(z.od)}-${slug(popis(z))}@kalendar-dodavatelov`, `DTSTAMP:${now}`,
     `DTSTART;VALUE=DATE:${st(z.od)}`, `DTEND;VALUE=DATE:${st(iso(addDays(parse(z.do),1)))}`,
     `SUMMARY:${tx(popis(z))}`, z.poznamka?`DESCRIPTION:${tx(z.poznamka)}`:"", "TRANSP:TRANSPARENT", "END:VEVENT"
   ].filter(Boolean).join("\r\n"));
-  stiahni("kalendar-zamestnancov.ics", ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kalendar zamestnancov//SK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n"), "text/calendar");
+  stiahni("kalendar-dodavatelov.ics", ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//iFocus Kalendar dodavatelov//SK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n"), "text/calendar");
 }
 
 /* ===================== Udalosti UI ===================== */
@@ -452,7 +468,7 @@ let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(ren
     DATA = await r.json();
   } catch(e) { window.__chybaNacitania = true; }
   if (DATA.typy) for (const [k,v] of Object.entries(DATA.typy)) TYPY[k] = {...(TYPY[k]||{}), ...v};
-  if (DATA.firma) { $("#firma").textContent = DATA.firma; document.title = DATA.firma; }
+  
   vycistiLok(); renderLegenda(); render();
 })();
 </script>
