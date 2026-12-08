@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iFocus – Kalendár dodávateľov</title>
+<title>iFocus – Kalendár tímu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@
 
 <header class="top">
   <div class="ring r1"></div>
-  <div class="brand"><b>iF<i>o</i>cus</b><span id="firma">Kalendár dodávateľov</span></div>
+  <div class="brand"><b>iF<i>o</i>cus</b><span id="firma">Kalendár tímu</span></div>
   <div class="nav">
     <button id="prev" aria-label="Predchádzajúci mesiac">‹</button>
     <h1 id="mesiac"></h1>
@@ -119,7 +119,7 @@
     <button id="dnes" class="ghost">Dnes</button>
   </div>
   <div class="actions">
-    <select id="filter" aria-label="Filter dodávateľa"></select>
+    <select id="filter" aria-label="Filter člena tímu"></select>
     <button id="pridat" class="primary">+ Pridať</button>
     <button id="menuBtn" class="ghost" aria-label="Ďalšie možnosti">⋯</button>
   </div>
@@ -152,10 +152,10 @@
     <div class="dlg-h"><h3>Nový záznam</h3><button type="button" class="x" data-close>×</button></div>
     <div class="dlg-b">
       <label>Typ<select id="fTyp" required></select></label>
-      <label id="wrapZam">Dodávateľ
+      <label id="wrapZam">Člen tímu
         <select id="fZam"></select>
       </label>
-      <label id="wrapNovy" class="hidden">Meno nového dodávateľa<input id="fNovy" placeholder="napr. Jana Nováková"></label>
+      <label id="wrapNovy" class="hidden">Meno nového člena tímu<input id="fNovy" placeholder="napr. Jana"></label>
       <label id="wrapNazov" class="hidden">Názov akcie<input id="fNazov" placeholder="napr. Vianočný večierok"></label>
       <div class="row">
         <label>Od<input type="date" id="fOd" required></label>
@@ -290,7 +290,7 @@ function naDen(ds){ return zaznamy().filter(z => z.od <= ds && z.do >= ds && vid
 
 function renderFilter(){
   const sel = $("#filter"); const v = filter;
-  sel.innerHTML = `<option value="">Všetci dodávatelia</option><option value="_akcie">Len firemné akcie</option>` +
+  sel.innerHTML = `<option value="">Celý tím</option><option value="_akcie">Len firemné akcie</option>` +
     zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("");
   sel.value = v;
 }
@@ -372,7 +372,7 @@ $("#denObsah").addEventListener("click", e => {
 function otvorForm(ds){
   const dnes = ds || iso(new Date());
   $("#fTyp").innerHTML = Object.entries(TYPY).map(([k,t]) => `<option value="${k}">${esc(t.nazov)}</option>`).join("");
-  $("#fZam").innerHTML = zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("") + `<option value="_novy">+ Nový dodávateľ…</option>`;
+  $("#fZam").innerHTML = zamestnanci().map(z => `<option value="${esc(z.id)}">${esc(z.meno)}</option>`).join("") + `<option value="_novy">+ Nový člen tímu…</option>`;
   if (filter && filter !== "_akcie") $("#fZam").value = filter;
   if (!zamestnanci().length) $("#fZam").value = "_novy";
   $("#fOd").value = dnes; $("#fDo").value = dnes;
@@ -399,7 +399,7 @@ $("#form").addEventListener("submit", e => {
   } else {
     let id = $("#fZam").value;
     if (id === "_novy"){
-      const meno = $("#fNovy").value.trim(); if (!meno){ alert("Zadaj meno dodávateľa."); return; }
+      const meno = $("#fNovy").value.trim(); if (!meno){ alert("Zadaj meno člena tímu."); return; }
       id = slug(meno) || ("z"+Date.now());
       if (!zamById(id)) LOK.zamestnanci.push({ id, meno, farba: PALETA[zamestnanci().length % PALETA.length] });
     }
@@ -432,11 +432,11 @@ function exportIcs(){
   const now = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
   const tx = s => String(s).replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
   const ev = zaznamy().filter(vidiet).map((z,i) => [
-    "BEGIN:VEVENT", `UID:${i}-${st(z.od)}-${slug(popis(z))}@kalendar-dodavatelov`, `DTSTAMP:${now}`,
+    "BEGIN:VEVENT", `UID:${i}-${st(z.od)}-${slug(popis(z))}@kalendar-timu`, `DTSTAMP:${now}`,
     `DTSTART;VALUE=DATE:${st(z.od)}`, `DTEND;VALUE=DATE:${st(iso(addDays(parse(z.do),1)))}`,
     `SUMMARY:${tx(popis(z))}`, z.poznamka?`DESCRIPTION:${tx(z.poznamka)}`:"", "TRANSP:TRANSPARENT", "END:VEVENT"
   ].filter(Boolean).join("\r\n"));
-  stiahni("kalendar-dodavatelov.ics", ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//iFocus Kalendar dodavatelov//SK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n"), "text/calendar");
+  stiahni("kalendar-timu.ics", ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//iFocus Kalendar timu//SK","CALSCALE:GREGORIAN",...ev,"END:VCALENDAR"].join("\r\n"), "text/calendar");
 }
 
 /* ===================== Udalosti UI ===================== */

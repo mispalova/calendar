@@ -1,4 +1,4 @@
-# Kalendár zamestnancov
+# iFocus – Kalendár tímu
 
 Jednoduchý zdieľaný kalendár neprítomností (dovolenka, PN/OČR, home office, náhradné voľno, služobná cesta) a firemných akcií. Beží zadarmo na **GitHub Pages** – netreba server ani databázu.
 
@@ -25,12 +25,12 @@ Odporúčanie: záznamy nech spravuje jedna osoba (napr. HR), ostatní kalendár
 Súbor `udalosti.json` sa dá upraviť aj priamo na GitHube (ikona ceruzky). Formát záznamu:
 
 ```json
-{ "typ": "dovolenka", "zamestnanec": "michaela", "od": "2026-12-22", "do": "2026-12-31", "poznamka": "nepovinné" }
+{ "typ": "dovolenka", "zamestnanec": "miska", "od": "2026-12-22", "do": "2026-12-31", "poznamka": "nepovinné" }
 ```
 
 Typy: `dovolenka`, `pn`, `homeoffice`, `volno`, `sluzobna`, `akcia` (pri akcii namiesto `zamestnanec` použi `"nazov": "..."`).
 
-Ukážkových zamestnancov „Jana (príklad)“ a „Peter (príklad)“ a ich záznamy pokojne zmaž.
+Členovia tímu: Miška (`miska`), Peter (`peter`), Michal (`michal`), Lenka (`lenka`), Mária (`maria`), Bianka (`bianka`), Zuzana (`zuzana`), Matúš (`matus`). Do poľa `zamestnanec` píš kód v zátvorke.
 
 ## Sviatky
 

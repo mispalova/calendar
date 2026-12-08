@@ -1,43 +1,50 @@
 {
-  "firma": "iFocus – kalendár zamestnancov",
+  "firma": "iFocus – Kalendár tímu",
   "zamestnanci": [
     {
-      "id": "michaela",
-      "meno": "Michaela Spálová",
-      "farba": "#2f6fed"
-    },
-    {
-      "id": "jana",
-      "meno": "Jana (príklad)",
-      "farba": "#12a594"
+      "id": "miska",
+      "meno": "Miška",
+      "farba": "#CCFA50"
     },
     {
       "id": "peter",
-      "meno": "Peter (príklad)",
-      "farba": "#8e4ec6"
+      "meno": "Peter",
+      "farba": "#2B5BFF"
     },
     {
-      "id": "novy-zoom",
-      "meno": "Nový Zoom",
-      "farba": "#8e4ec6"
+      "id": "michal",
+      "meno": "Michal",
+      "farba": "#FFFFFF"
     },
     {
-      "id": "matus-istok",
-      "meno": "Matus Istok",
-      "farba": "#e39b13"
+      "id": "lenka",
+      "meno": "Lenka",
+      "farba": "#8fa6ff"
+    },
+    {
+      "id": "maria",
+      "meno": "Mária",
+      "farba": "#e6ff9e"
+    },
+    {
+      "id": "bianka",
+      "meno": "Bianka",
+      "farba": "#6b6b6b"
+    },
+    {
+      "id": "zuzana",
+      "meno": "Zuzana",
+      "farba": "#b3c5ff"
+    },
+    {
+      "id": "matus",
+      "meno": "Matúš",
+      "farba": "#a8d43f"
     }
   ],
   "sviatky": {
     "pridat": [],
     "zrusit": []
   },
-  "zaznamy": [
-    {
-      "typ": "akcia",
-      "od": "2026-12-17",
-      "do": "2026-12-17",
-      "nazov": "Andrej výsledky - polka tímu",
-      "poznamka": "o 11:00"
-    }
-  ]
+  "zaznamy": []
 }
