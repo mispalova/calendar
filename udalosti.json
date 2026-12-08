@@ -20,6 +20,11 @@
       "id": "novy-zoom",
       "meno": "Nový Zoom",
       "farba": "#8e4ec6"
+    },
+    {
+      "id": "matus-istok",
+      "meno": "Matus Istok",
+      "farba": "#e39b13"
     }
   ],
   "sviatky": {
@@ -33,6 +38,13 @@
       "do": "2026-12-11",
       "zamestnanec": "novy-zoom",
       "poznamka": "ide na kontrolu kiahní"
+    },
+    {
+      "typ": "sluzobna",
+      "od": "2026-12-16",
+      "do": "2026-12-16",
+      "zamestnanec": "matus-istok",
+      "poznamka": "ide pre letakz do trencina"
     }
   ]
 }
