@@ -45,6 +45,13 @@
       "do": "2026-12-16",
       "zamestnanec": "matus-istok",
       "poznamka": "ide pre letakz do trencina"
+    },
+    {
+      "typ": "dovolenka",
+      "od": "2026-12-23",
+      "do": "2026-12-23",
+      "zamestnanec": "michaela",
+      "poznamka": "bfcmnd,s.a"
     }
   ]
 }
